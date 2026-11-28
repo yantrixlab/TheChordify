@@ -39,6 +39,7 @@ from .songpages import SongPages
 from .chordsongs import ChordSongs, INSTRUMENTS as _CHORD_INSTRUMENTS
 from . import songedit
 from .store import SongStore
+from . import artistdir
 from . import discover
 from . import trending as trending_shelves
 from . import youtube
@@ -67,6 +68,8 @@ youtube.configure(CACHE_DIR)  # where cookies pasted on the admin page are kept
 youtube.keep_failures(lambda: catalog.load_result("meta:failures"), lambda data: catalog.save_result("meta:failures", data))
 _TRENDING_KEY = "meta:trending"  # not a valid song id, so it can never be asked for as a result
 trending_shelves.start(lambda: catalog.load_result(_TRENDING_KEY), lambda data: catalog.save_result(_TRENDING_KEY, data))
+_ARTISTS_KEY = "meta:artists"  # every country's artist chart, for the artists grid
+artistdir.start(lambda: catalog.load_result(_ARTISTS_KEY), lambda data: catalog.save_result(_ARTISTS_KEY, data))
 accounts = AccountStore(catalog.db)
 role_store = RoleStore(catalog.db)
 engagement = Engagement(catalog.db)
@@ -2138,6 +2141,30 @@ def home_artists(request: Request, response: Response, country: str = "") -> dic
     if not _home_limiter.allow(request.client.host if request.client else "unknown"):
         return {"country": code, "artists": []}
     return {"country": code, "artists": discover.artists(code or discover.GLOBAL)}
+
+
+_artists_limiter = RateLimiter(limit=120, window=60.0)  # the artist box asks as people type
+
+
+@app.get("/api/artists")
+def artists_page(request: Request, response: Response, scope: str = "all", q: str = "", offset: int = 0, limit: int = 28) -> dict:
+    """A batch of the world's artists for the home page's Artists grid. `scope` is "all", "region:…", "land:…" (a country) or "lang:…",
+    as /api/artists/filters lists them; `q` searches the names inside it; `next` is the offset of the following batch (null at the end)."""
+    if not _artists_limiter.allow(request.client.host if request.client else "unknown"):
+        raise HTTPException(status_code=429, detail="Too many requests. Please wait a moment and try again.")
+    found = artistdir.directory().page(scope[:60], q[:80], offset, limit)
+    complete = artistdir.complete()
+    # before the country charts have been read once there are only the picked artists: that answer must not be kept
+    response.headers["Cache-Control"] = "public, max-age=600" if complete else "no-store"
+    return {**found, "complete": complete}
+
+
+@app.get("/api/artists/filters")
+def artists_filters(response: Response) -> dict:
+    """What the Artists grid can be narrowed to: the regions, languages and countries that have artists, and how many there are in all."""
+    filters = artistdir.directory().filters
+    response.headers["Cache-Control"] = "public, max-age=600" if artistdir.complete() else "no-store"
+    return filters
 
 
 @app.get("/api/home/taste")

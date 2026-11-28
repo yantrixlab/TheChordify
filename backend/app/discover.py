@@ -18,6 +18,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
+from .artistdir import picture
 from .search import SearchUnavailable, _ytmusic, radio
 from .similar import same_song
 from .trending import PER_SHELF, _track
@@ -110,16 +111,6 @@ def country_songs(code: str) -> list[dict]:
     return songs
 
 
-def _picture(thumbnails: list[dict]) -> str:
-    """The biggest picture of an artist, asked for at 240 px square (these links take their size from the end of the address)."""
-    if not thumbnails:
-        return ""
-    import re
-
-    url = max(thumbnails, key=lambda t: t.get("width", 0)).get("url", "")
-    return re.sub(r"=w\d+-h\d+", "=w240-h240", url)
-
-
 def artists(code: str) -> list[dict]:
     """The artists people in this country listen to most, with their pictures: the country's chart, or the world's when it has none."""
     code = (code or "").upper()
@@ -134,7 +125,7 @@ def artists(code: str) -> list[dict]:
         out = []
         for a in chart.get("artists") or []:
             name = (a.get("title") or "").strip()
-            image = _picture(a.get("thumbnails") or [])
+            image = picture(a.get("thumbnails") or [])
             if name and image:
                 out.append({"name": name, "image": image, "id": a.get("browseId") or "", "subscribers": a.get("subscribers") or ""})
         if out:

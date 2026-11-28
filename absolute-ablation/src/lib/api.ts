@@ -278,7 +278,35 @@ export interface ArtistHit {
   name: string;
   image: string;
   id: string;
-  subscribers: string;
+  subscribers?: string;
+}
+
+export interface ArtistBatch {
+  artists: ArtistHit[];
+  total: number;
+  next: number | null; // the offset of the following batch, null at the end
+  complete: boolean; // false while the server has not read the country charts yet
+}
+
+/** A batch of the world's artists: `scope` is "all" or one of the ids the filters list, `query` searches the names inside it. */
+export async function getArtistsPage(scope: string, query: string, offset: number, limit: number): Promise<ArtistBatch> {
+  const params = new URLSearchParams({ scope, q: query, offset: String(offset), limit: String(limit) });
+  const res = await fetchApi(`${API_BASE}/api/artists?${params}`);
+  if (!res.ok) throw new ApiError("Could not load artists. Please try again in a moment.");
+  return await res.json();
+}
+
+export interface ArtistFilters {
+  regions: { id: string; name: string }[];
+  languages: { id: string; name: string }[];
+  countries: { id: string; code: string }[];
+  total: number;
+}
+
+export async function getArtistFilters(): Promise<ArtistFilters> {
+  const res = await fetchApi(`${API_BASE}/api/artists/filters`);
+  if (!res.ok) throw new ApiError("Could not load artists.");
+  return await res.json();
 }
 
 /** The artists people in the visitor's country listen to most, with their pictures. */
