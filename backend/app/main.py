@@ -2756,6 +2756,11 @@ def song_page(slug: str) -> HTMLResponse:
     return HTMLResponse(page, headers=_PAGE_HEADERS)
 
 
+@app.get("/songs")
+def songs_slash() -> RedirectResponse:
+    return RedirectResponse("/songs/", status_code=301)
+
+
 @app.get("/songs/{slug}")
 def song_page_slash(slug: str) -> RedirectResponse:
     return RedirectResponse(f"/songs/{slug}/", status_code=301)
@@ -2802,13 +2807,17 @@ for _instrument in _CHORD_INSTRUMENTS:
 # Mounted last so /api and /media routes win; absent in local dev, where Astro runs its own server.
 class _SiteFiles(StaticFiles):
     """The built site. An address the site does not have gets its own 404.html page (with a real 404 status); an unknown address under
-    /api or /media is not a page, so it stays a plain JSON 404 for the app and for scripts."""
+    /api or /media is not a page, so it stays a plain JSON 404 for the app and for scripts. A page asked for without its closing slash
+    is sent to the one with it for good (301, not the 307 "for now" that StaticFiles answers), so search engines keep one address."""
 
     async def get_response(self, path, scope):
         first = path.replace("\\", "/").lstrip("/").split("/", 1)[0]  # Windows hands the path over with backslashes
         if first in ("api", "media"):
             raise HTTPException(status_code=404, detail="Not Found")
-        return await super().get_response(path, scope)
+        response = await super().get_response(path, scope)
+        if response.status_code == 307:  # the only 307 here: a folder asked for without its slash
+            response.status_code = 301
+        return response
 
 
 if os.path.isdir(_STATIC_DIR):

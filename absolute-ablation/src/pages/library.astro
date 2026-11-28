@@ -272,7 +272,7 @@ import Footer from "../components/Footer.astro";
 
   async function open(item: LibraryItem, card: HTMLButtonElement) {
     if (!item.videoId) {
-      window.location.href = `/play?session=${encodeURIComponent(item.sessionId)}`; // an uploaded song: its analysis is kept
+      window.location.href = `/play/?session=${encodeURIComponent(item.sessionId)}`; // an uploaded song: its analysis is kept
       return;
     }
     card.setAttribute("aria-busy", "true");

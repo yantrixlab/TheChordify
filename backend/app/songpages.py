@@ -824,7 +824,7 @@ class SongPages:
             '<section class="sp-block" id="chart"><h2>Chord chart</h2>'
             f'<p class="sp-sub">The whole of {_esc(title)}, bar by bar and beat by beat. A chord is written on the beat where it starts and carries on until the next one.</p>'
             f"{chart}"
-            f'<p class="sp-chart-cta"><a class="sp-play" href="/play?session={_esc(row["session_id"])}">▶ Play along with the chords</a></p></section>'
+            f'<p class="sp-chart-cta"><a class="sp-play" rel="nofollow" href="/play/?session={_esc(row["session_id"])}">▶ Play along with the chords</a></p></section>'
             if chart
             else ""
         )
@@ -875,7 +875,7 @@ class SongPages:
             f'<img src="https://i.ytimg.com/vi/{_esc(row["video_id"])}/hqdefault.jpg" alt="{_esc(name)}" width="480" height="360" />'
             f'<div class="sp-hero-text"><p class="sp-eyebrow">Chords</p><h1>{_esc(title) if has_chords else _esc(title) + " chords"}</h1>'
             f'{f"<p class=sp-by>{_esc(artist)}</p>" if artist else ""}'
-            f'<div class="sp-cta"><a class="sp-play" href="/play?session={_esc(row["session_id"])}">▶ Play along with the chords</a>'
+            f'<div class="sp-cta"><a class="sp-play" rel="nofollow" href="/play/?session={_esc(row["session_id"])}">▶ Play along with the chords</a>'
             f'{"<a class=sp-ghost href=#diagrams>Chord diagrams</a>" if used else ""}</div>'
             "<small>Synced to the beat · guitar chord diagrams and the song's strumming pattern</small></div></header>"
             f'<dl class="sp-facts">{facts_html}</dl>'
