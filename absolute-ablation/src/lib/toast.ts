@@ -14,19 +14,19 @@ export interface Earned {
 
 const STYLE = `
 .xt-wrap { position: fixed; z-index: 120; right: 16px; bottom: 16px; display: grid; gap: 10px; width: min(340px, calc(100vw - 32px)); pointer-events: none; }
-.xt { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 18px; background: #1a0533; color: #fff; box-shadow: 0 24px 48px -16px #000a, 0 0 0 1px #ffffff1a; pointer-events: auto; animation: xt-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; overflow: hidden; }
+.xt { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 18px; background: #250b00; color: #fff; box-shadow: 0 24px 48px -16px #000a, 0 0 0 1px #ffffff1a; pointer-events: auto; animation: xt-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; overflow: hidden; }
 .xt.out { animation: xt-out 0.3s ease-in both; }
 .xt-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: #ffffff1a; font-size: 22px; }
 .xt-body { min-width: 0; flex: 1; }
 .xt-title { margin: 0; font: 800 15px/1.3 var(--font-sans, system-ui); letter-spacing: -0.01em; }
-.xt-text { margin: 2px 0 0; font: 500 13px/1.4 var(--font-sans, system-ui); color: #d8c8f5; }
+.xt-text { margin: 2px 0 0; font: 500 13px/1.4 var(--font-sans, system-ui); color: #eacab3; }
 .xt-bar { height: 6px; margin-top: 8px; border-radius: 999px; background: #ffffff22; overflow: hidden; }
-.xt-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a78bfa, #f59e0b); transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
-.xt.level { background: linear-gradient(135deg, #5b21b6, #1a0533 70%); box-shadow: 0 24px 56px -12px #7c3aedcc, 0 0 0 1px #f59e0b88; }
-.xt.level .xt-icon { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #1a0533; font: 800 20px var(--font-sans, system-ui); animation: xt-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s both; }
-.xt.badge .xt-icon { background: #fef3c7; animation: xt-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s both; }
-.xt-spark { position: absolute; left: 34px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: #fcd34d; opacity: 0; animation: xt-spark 1s ease-out 0.25s both; }
-.xt-close { position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: #b9a6e0; cursor: pointer; font-size: 16px; line-height: 1; }
+.xt-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffa54d, #dfbd85); transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
+.xt.level { background: linear-gradient(135deg, #92400e, #250b00 70%); box-shadow: 0 24px 56px -12px #f28c28cc, 0 0 0 1px #dfbd8588; }
+.xt.level .xt-icon { background: linear-gradient(135deg, #f5dfb4, #dfbd85); color: #250b00; font: 800 20px var(--font-sans, system-ui); animation: xt-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s both; }
+.xt.badge .xt-icon { background: #f8efdf; animation: xt-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s both; }
+.xt-spark { position: absolute; left: 34px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: #f5dfb4; opacity: 0; animation: xt-spark 1s ease-out 0.25s both; }
+.xt-close { position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: #d1a88a; cursor: pointer; font-size: 16px; line-height: 1; }
 .xt-close:hover { background: #ffffff1a; color: #fff; }
 @keyframes xt-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
 @keyframes xt-out { to { opacity: 0; transform: translateY(12px) scale(0.97); } }
@@ -105,7 +105,7 @@ export function toast(options: ToastOptions) {
       const distance = 40 + Math.random() * 36;
       spark.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
       spark.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
-      spark.style.background = i % 2 ? "#fcd34d" : "#c4b5fd";
+      spark.style.background = i % 2 ? "#f5dfb4" : "#ffc588";
       box.append(spark);
     }
   }

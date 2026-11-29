@@ -52,13 +52,13 @@ import { business } from "../lib/business";
 </LegalLayout>
 
 <style is:global>
-  .da-box { margin: 22px 0 8px; padding: 22px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #1a05330a; }
+  .da-box { margin: 22px 0 8px; padding: 22px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #250b000a; }
   .da-box p { margin: 0 0 14px; }
   .da-state { color: var(--color-mute); }
   .da-check { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 16px; font-size: 15px; line-height: 1.5; cursor: pointer; }
   .da-check input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--color-violet); }
-  .da-btn { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--color-violet); color: #fff; font: 650 15px var(--font-sans); cursor: pointer; }
-  .da-btn:hover:not(:disabled) { background: var(--color-violet-deep); }
+  .da-btn { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--color-violet); color: var(--color-on-violet); font: 650 15px var(--font-sans); cursor: pointer; }
+  .da-btn:hover:not(:disabled) { background: var(--color-violet); }
   .da-btn.is-danger { background: #dc2626; }
   .da-btn.is-danger:hover:not(:disabled) { background: #b91c1c; }
   .da-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -66,7 +66,7 @@ import { business } from "../lib/business";
   .da-box [hidden] { display: none; }
   html[data-theme="dark"] .da-box { background: #131116; box-shadow: 0 1px 2px #0006; }
   html[data-theme="dark"] .da-error { background: #3a1218; color: #fca5a5; }
-  html[data-theme="dark"] .da-btn:not(.is-danger) { background: #7c3aed; }
+  html[data-theme="dark"] .da-btn:not(.is-danger) { background: #f9992e; }
   html[data-theme="dark"] .da-btn.is-danger { background: #b91c1c; }
   html[data-theme="dark"] .da-btn.is-danger:hover:not(:disabled) { background: #dc2626; }
 </style>

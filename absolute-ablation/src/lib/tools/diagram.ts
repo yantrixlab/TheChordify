@@ -37,11 +37,11 @@ const n2 = (v: number) => String(Math.round(v * 100) / 100);
 // fret markers and open-string rings are groups, every muted string is one path, and the finger numbers are one group of plain texts. That
 // is about half the markup of drawing each line, circle and number with its own colour and width, and it draws the same picture.
 export function diagramSvg(shape: GuitarShape, options: Options = {}): string {
-  const ink = options.ink ?? "var(--dg-ink, #0d001f)";
-  const line = options.line ?? "var(--dg-line, #d6d2e2)";
-  const mark = options.line ?? "var(--dg-mark, #c9c4d9)";
+  const ink = options.ink ?? "var(--dg-ink, #150300)";
+  const line = options.line ?? "var(--dg-line, #ded2ca)";
+  const mark = options.line ?? "var(--dg-mark, #d3c4ba)";
   const label = options.label ?? "#ffffff";
-  const fallback = options.dot ?? "#7c3aed";
+  const fallback = options.dot ?? "#f28c28";
   const base = shape.baseFret ?? 1;
   const n = shape.frets.length; // 6 on the guitar, 4 on the ukulele and the mandolin
   const last = n - 1;

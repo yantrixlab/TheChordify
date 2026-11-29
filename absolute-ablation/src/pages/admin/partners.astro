@@ -102,7 +102,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
 
 <style is:global>
   .ov-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .ov-tile { padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #1a05330a; }
+  .ov-tile { padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #250b000a; }
   .ov-tile small { display: block; font: 700 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
   .ov-tile strong { display: block; margin: 8px 0 4px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--color-ink); }
   .ov-tile span { font-size: 13px; color: var(--color-body); }
@@ -117,7 +117,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
   .pt-url { display: block; margin-top: 4px; font: 600 12.5px var(--font-mono); color: var(--color-violet-deep); overflow-wrap: anywhere; }
   .pt-check { display: flex; align-items: center; gap: 8px; margin: 14px 0; font-size: 14px; color: var(--color-body); }
   .pt-table tbody tr { cursor: pointer; transition: background 0.15s; }
-  .pt-table tbody tr:hover, .pt-table tbody tr.is-open { background: #faf6ff; }
+  .pt-table tbody tr:hover, .pt-table tbody tr.is-open { background: #fdf7f0; }
   .pt-table tbody tr.is-off { opacity: 0.55; }
   .pt-who { display: grid; line-height: 1.35; }
   .pt-who small { color: var(--color-mute); font-size: 12.5px; }
@@ -138,7 +138,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
   .pt-payout-form { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; align-items: end; margin-top: 12px; }
   .pt-payout-form .adm-field { margin: 0; }
   .pt-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .pt-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #faf6ff; font-size: 14px; }
+  .pt-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #fdf7f0; font-size: 14px; }
   .pt-list small { display: block; color: var(--color-mute); }
   @media (max-width: 900px) { .pt-payout-form { grid-template-columns: 1fr; } }
 </style>
@@ -189,7 +189,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
     const rects = values
       .map((v, i) => {
         const bh = Math.max(v > 0 ? 3 : 1, (v / max) * (h - 8));
-        return `<rect x="${(i * (bw + gap)).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${v > 0 ? color : "#ece4f7"}"><title>${labels[0]} ${i + 1}: ${format(v)}</title></rect>`;
+        return `<rect x="${(i * (bw + gap)).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${v > 0 ? color : "#f3e6d7"}"><title>${labels[0]} ${i + 1}: ${format(v)}</title></rect>`;
       })
       .join("");
     return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${labels[1]}">${rects}</svg>`;
@@ -341,7 +341,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
     };
     const sum = (key: "clicks" | "signups" | "revenueMinor") => series.reduce((a, s) => a + s[key], 0);
     charts.append(
-      chart("Clicks per day", series.map((s) => s.clicks), "#7c3aed", number, `${number(sum("clicks"))} in 30 days`),
+      chart("Clicks per day", series.map((s) => s.clicks), "#f28c28", number, `${number(sum("clicks"))} in 30 days`),
       chart("Sign-ups per day", series.map((s) => s.signups), "#f59e0b", number, `${number(sum("signups"))} in 30 days`),
       chart("Revenue per day", series.map((s) => s.revenueMinor), "#059669", INR, `${INR(sum("revenueMinor"))} in 30 days`),
     );

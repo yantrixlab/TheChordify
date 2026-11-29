@@ -163,10 +163,10 @@ import ToolShell from "../../components/ToolShell.astro";
   .tt-row small { font: 500 11px var(--font-mono); letter-spacing: 0.02em; color: #8d93b4; white-space: nowrap; }
   .tt-row[aria-checked="true"] { background: #34d3991f; color: #6ee7b7; }
   .tt-row[aria-checked="true"] small { color: #86efac; }
-  .tt-row:focus-visible, .tt-title:focus-visible, .tt-back:focus-visible, .tt-str:focus-visible, .tt-mic:focus-visible, .tt-start:focus-visible, .tt-seg button:focus-visible, .tt-progress button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  .tt-row:focus-visible, .tt-title:focus-visible, .tt-back:focus-visible, .tt-str:focus-visible, .tt-mic:focus-visible, .tt-start:focus-visible, .tt-seg button:focus-visible, .tt-progress button:focus-visible { outline: 3px solid #ecd09c; outline-offset: 2px; }
 
   /* ---- the stage ---- */
-  .tt-stage { position: relative; overflow: hidden; padding: 16px 18px 14px; color: #fff; border-radius: 28px; background: radial-gradient(ellipse 70% 45% at 50% 0%, #3b4fe040, transparent 70%), radial-gradient(ellipse 60% 40% at 50% 100%, #7c3aed2e, transparent 70%), linear-gradient(180deg, #0f1430, #0a0d20); border: 1px solid #ffffff14; box-shadow: 0 30px 60px -34px #000d; }
+  .tt-stage { position: relative; overflow: hidden; padding: 16px 18px 14px; color: #fff; border-radius: 28px; background: radial-gradient(ellipse 70% 45% at 50% 0%, #3b4fe040, transparent 70%), radial-gradient(ellipse 60% 40% at 50% 100%, #f28c282e, transparent 70%), linear-gradient(180deg, #0f1430, #0a0d20); border: 1px solid #ffffff14; box-shadow: 0 30px 60px -34px #000d; }
   .tt-stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(#ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%); }
   .tt-stage > * { position: relative; }
   .tt-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; min-height: 40px; }
@@ -193,7 +193,7 @@ import ToolShell from "../../components/ToolShell.astro";
   .tt-auto i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0006; transition: transform 0.15s; }
   .tt-auto input:checked + i { background: #10b981; }
   .tt-auto input:checked + i::after { transform: translateX(16px); }
-  .tt-auto input:focus-visible + i { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  .tt-auto input:focus-visible + i { outline: 3px solid #ecd09c; outline-offset: 2px; }
   .tt-hint { min-height: 22px; margin: 12px 0 0; text-align: center; font: 500 13.5px var(--font-sans); color: #b4bae0; }
 
   /* ---- the board: everything is placed in a 700-unit-wide drawing that scales with the screen (--u is one unit in pixels) ---- */
@@ -216,7 +216,7 @@ import ToolShell from "../../components/ToolShell.astro";
   .tt-bubble b { font: 800 max(14px, calc(21 * var(--u))) / 1 var(--font-sans); color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .tt-bubble { --ring: #ffffffd9; border-color: var(--ring); }
   .tt-bubble.far { --ring: #ef4444; box-shadow: 0 0 22px -2px #ef444488; }
-  .tt-bubble.near { --ring: #f59e0b; box-shadow: 0 0 22px -2px #f59e0b88; }
+  .tt-bubble.near { --ring: #dfbd85; box-shadow: 0 0 22px -2px #dfbd8588; }
   .tt-bubble.ok { --ring: #34d399; box-shadow: 0 0 24px -2px #10b981aa; }
   .tt-bubble.done { --ring: #10b981; background: #10b981; box-shadow: 0 0 34px 2px #10b981aa; }
   .tt-bubble.done b::before { content: "✓"; font-size: 1.15em; }
@@ -273,9 +273,9 @@ import ToolShell from "../../components/ToolShell.astro";
   .tt-over g.on .s-line, .tt-over g.on .s-nut { opacity: 1; }
   .tt-over g.on .s-glow { opacity: 0.5; }
   .tt-over g.on .s-peg { opacity: 0.55; }
-  .tt-over g.near .s-line { stroke: #fbbf24; }
-  .tt-over g.near .s-glow, .tt-over g.near .s-peg { stroke: #fbbf24; fill: #fbbf24; }
-  .tt-over g.near .s-nut circle { fill: #fde68a; }
+  .tt-over g.near .s-line { stroke: #ecd09c; }
+  .tt-over g.near .s-glow, .tt-over g.near .s-peg { stroke: #ecd09c; fill: #ecd09c; }
+  .tt-over g.near .s-nut circle { fill: #fbeed2; }
   .tt-over g.ok .s-line { stroke: #6ee7b7; }
   .tt-over g.ok .s-glow { stroke: #34d399; }
   .tt-over g.ok .s-peg { fill: #34d399; }
@@ -286,7 +286,7 @@ import ToolShell from "../../components/ToolShell.astro";
   .tt-str { position: absolute; display: grid; place-items: center; width: max(34px, calc(50 * var(--u))); height: max(34px, calc(50 * var(--u))); padding: 0; border: 2px solid transparent; border-radius: 50%; background: #1a2352; color: #e9ecff; font: 650 max(14px, calc(22 * var(--u))) / 1 var(--font-sans); cursor: pointer; pointer-events: auto; transform: translate(-50%, -50%); box-shadow: 0 6px 14px -6px #000a; transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.18s, box-shadow 0.18s; }
   .tt-str:hover { background: #26307a; transform: translate(-50%, -50%) scale(1.06); }
   .tt-str.sel { background: #fff; color: #0b1020; box-shadow: 0 0 0 4px #ffffff33, 0 8px 18px -6px #000a; }
-  .tt-str.near { background: #fde68a; color: #422006; box-shadow: 0 0 0 4px #fbbf2444; }
+  .tt-str.near { background: #fbeed2; color: #422006; box-shadow: 0 0 0 4px #ecd09c44; }
   .tt-str.ok { background: #6ee7b7; color: #052e1d; box-shadow: 0 0 0 4px #34d39955; }
   .tt-str.tuned { border-color: #2dd4bf; }
   .tt-str.tuned::after { content: "✓"; position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #2dd4bf; font: 800 10.5px var(--font-sans); color: #04332c; box-shadow: 0 2px 6px #0007; }
@@ -296,15 +296,15 @@ import ToolShell from "../../components/ToolShell.astro";
   /* the start button, until the microphone is on */
   .tt-board.no-strings .tt-art, .tt-board.no-strings .tt-over, .tt-board.no-strings .tt-strings { display: none; }
   .tt-board.no-strings .tt-start { top: 78%; }
-  .tt-start { left: 50%; top: 76%; width: max-content; max-width: 92%; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #fbbf24, #f59e0b); font: 800 17px var(--font-sans); color: #1a0533; cursor: pointer; transform: translate(-50%, -50%); box-shadow: 0 16px 34px -10px #f59e0bcc, 0 0 0 8px #fbbf2426; transition: transform 0.15s, box-shadow 0.15s; animation: tt-breathe 2.4s ease-in-out infinite; }
+  .tt-start { left: 50%; top: 76%; width: max-content; max-width: 92%; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #ecd09c, #dfbd85); font: 800 17px var(--font-sans); color: #250b00; cursor: pointer; transform: translate(-50%, -50%); box-shadow: 0 16px 34px -10px #dfbd85cc, 0 0 0 8px #ecd09c26; transition: transform 0.15s, box-shadow 0.15s; animation: tt-breathe 2.4s ease-in-out infinite; }
   .tt-start:hover { transform: translate(-50%, -50%) scale(1.04); }
   .tt-start[hidden] { display: none; }
-  @keyframes tt-breathe { 50% { box-shadow: 0 16px 34px -10px #f59e0bcc, 0 0 0 14px #fbbf2414; } }
+  @keyframes tt-breathe { 50% { box-shadow: 0 16px 34px -10px #dfbd85cc, 0 0 0 14px #ecd09c14; } }
   .tt.live .tt-start { display: none; }
 
   .tt-foot { margin-top: 6px; text-align: center; }
   .tt-level { height: 5px; max-width: 260px; margin: 6px auto 10px; overflow: hidden; border-radius: 5px; background: #ffffff1a; }
-  .tt-level i { display: block; width: 0; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #34d399, #fbbf24); transition: width 0.08s linear; }
+  .tt-level i { display: block; width: 0; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #34d399, #ecd09c); transition: width 0.08s linear; }
   .tt-level i:not(.open) { opacity: 0.4; }
   .tt-privacy { margin: 10px 0 0; font: 500 12px var(--font-sans); color: #7d86c4; }
   .tt .tk-error { text-align: left; }
@@ -637,7 +637,7 @@ import ToolShell from "../../components/ToolShell.astro";
       const x = (AXIS_X + centsAt(trail[i].c) * (SPAN / 50)) * unit;
       const y = gy + 34 * unit + k * (canvas.height - gy - 34 * unit);
       const abs = Math.abs(trail[i].c);
-      ctx.strokeStyle = abs <= prefs.tol ? "#34d399" : abs <= Math.max(prefs.tol * 4, 15) ? "#fbbf24" : "#f87171";
+      ctx.strokeStyle = abs <= prefs.tol ? "#34d399" : abs <= Math.max(prefs.tol * 4, 15) ? "#ecd09c" : "#f87171";
       ctx.globalAlpha = (1 - k) * 0.85;
       ctx.lineWidth = Math.max(1.5, 2.4 * ratio * 0.5);
       ctx.beginPath();

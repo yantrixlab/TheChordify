@@ -285,14 +285,14 @@ const progressions = [
 </ToolShell>
 
 <style is:global>
-  .pz-modes { position: relative; display: flex; gap: 4px; padding: 5px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; background: #fff; border: 1px solid var(--color-hairline); border-radius: 20px; box-shadow: 0 1px 2px #1a053308, 0 14px 30px -20px #1a053333; }
+  .pz-modes { position: relative; display: flex; gap: 4px; padding: 5px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; background: #fff; border: 1px solid var(--color-hairline); border-radius: 20px; box-shadow: 0 1px 2px #250b0008, 0 14px 30px -20px #250b0033; }
   .pz-modes::-webkit-scrollbar { display: none; }
   .pz-modes button { position: relative; z-index: 1; flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; font: 700 14px var(--font-sans); white-space: nowrap; color: var(--color-body); background: transparent; border: 0; border-radius: 15px; cursor: pointer; transition: color 0.25s; }
   .pz-modes button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(.3,1.5,.5,1); }
   .pz-modes button:hover { color: var(--color-ink); }
-  .pz-modes button[aria-selected="true"] { color: #fff; }
+  .pz-modes button[aria-selected="true"] { color: var(--color-on-violet); }
   .pz-modes button[aria-selected="true"] svg { transform: scale(1.12) rotate(-6deg); }
-  .pz-thumb { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 15px; background: linear-gradient(135deg, #7c3aed, #5b21b6); box-shadow: 0 10px 22px -10px #7c3aed; transition: transform 0.38s cubic-bezier(.3,.9,.3,1), width 0.38s cubic-bezier(.3,.9,.3,1); }
+  .pz-thumb { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 15px; background: linear-gradient(135deg, #f9992e, #ee7f1b); box-shadow: 0 10px 22px -10px #f28c28; transition: transform 0.38s cubic-bezier(.3,.9,.3,1), width 0.38s cubic-bezier(.3,.9,.3,1); }
   .pz-blurb { margin: 0 4px 18px; max-width: 760px; font-size: 15px; line-height: 1.55; color: var(--color-body); min-height: 24px; }
 
   .pz-stage { padding: 22px; }
@@ -301,30 +301,30 @@ const progressions = [
   @keyframes pz-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes pz-slide { from { opacity: 0; transform: translateX(26px) scale(0.97); } to { opacity: 1; transform: none; } }
   @keyframes pz-pop { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
-  @keyframes pz-beat { 0% { box-shadow: 0 0 0 0 #f59e0bcc, 0 24px 50px -24px #000000aa; } 100% { box-shadow: 0 0 0 18px #f59e0b00, 0 24px 50px -24px #000000aa; } }
+  @keyframes pz-beat { 0% { box-shadow: 0 0 0 0 #dfbd85cc, 0 24px 50px -24px #000000aa; } 100% { box-shadow: 0 0 0 18px #dfbd8500, 0 24px 50px -24px #000000aa; } }
   @keyframes pz-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
   .pz-swap { animation: pz-slide 0.36s cubic-bezier(.2,.8,.2,1); }
 
   /* explore */
   .pz-ex-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
-  .pz-ex-name { font: 800 clamp(54px, 9vw, 84px)/1 var(--font-sans); letter-spacing: -0.05em; color: #fff; text-shadow: 0 8px 36px #7c3aedaa; min-width: 1.1em; }
-  .pz-ex-long { font: 700 18px var(--font-sans); color: #e9ddff; }
+  .pz-ex-name { font: 800 clamp(54px, 9vw, 84px)/1 var(--font-sans); letter-spacing: -0.05em; color: #fff; text-shadow: 0 8px 36px #f28c28aa; min-width: 1.1em; }
+  .pz-ex-long { font: 700 18px var(--font-sans); color: #f7dfc6; }
   .pz-notes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .pz-notes span { padding: 3px 11px; font: 700 13px var(--font-mono); color: #1a0533; background: #fbbf24; border-radius: 99px; }
+  .pz-notes span { padding: 3px 11px; font: 700 13px var(--font-mono); color: #250b00; background: #ecd09c; border-radius: 99px; }
   .pz-notes span:first-child { background: #fff; }
   .pz-notes.dark span { color: var(--color-violet-deep); background: var(--color-canvas-soft-2); }
-  .pz-notes.dark span:first-child { color: #fff; background: var(--color-violet); }
+  .pz-notes.dark span:first-child { color: var(--color-on-violet); background: var(--color-violet); }
   .pz-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
   .pz-shape { position: relative; display: flex; flex-direction: column; align-items: center; padding: 10px 8px 12px; font: inherit; text-align: center; color: var(--color-ink); background: #fff; border: 2px solid transparent; border-radius: 20px; cursor: pointer; animation: pz-in 0.45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 55ms); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
   .pz-shape:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -16px #000000aa; }
   .pz-shape:active { transform: scale(0.97); }
   .pz-shape svg { display: block; width: 100%; max-width: 112px; height: auto; }
   .pz-shape small { margin-top: 4px; font: 600 12px var(--font-sans); color: var(--color-mute); }
-  .pz-shape.use { border-color: #f59e0b; box-shadow: 0 0 0 4px #f59e0b44, 0 18px 30px -16px #000000aa; }
-  .pz-shape.use::after { content: "In use"; position: absolute; top: 8px; right: 8px; padding: 2px 8px; font: 700 10.5px var(--font-mono); letter-spacing: 0.06em; color: #78350f; background: #fde68a; border-radius: 99px; }
+  .pz-shape.use { border-color: #dfbd85; box-shadow: 0 0 0 4px #dfbd8544, 0 18px 30px -16px #000000aa; }
+  .pz-shape.use::after { content: "In use"; position: absolute; top: 8px; right: 8px; padding: 2px 8px; font: 700 10.5px var(--font-mono); letter-spacing: 0.06em; color: #78350f; background: #fbeed2; border-radius: 99px; }
   .pz-shape.playing svg { animation: pz-pop 0.4s ease-out; }
-  .pz-hint { margin: 16px 0 0; font-size: 13px; color: #b9a3df; }
-  .pz-hint b { color: #fde68a; }
+  .pz-hint { margin: 16px 0 0; font-size: 13px; color: #d0a687; }
+  .pz-hint b { color: #fbeed2; }
 
   /* the drills */
   .pz-cards { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; margin-bottom: 16px; text-align: center; }
@@ -333,9 +333,9 @@ const progressions = [
   .pz-now.beat { animation: pz-beat 0.3s ease-out; }
   .pz-now.good { background: #ecfdf5; box-shadow: 0 0 0 4px #34d399, 0 24px 50px -24px #10b981; transform: scale(1.02); }
   .pz-now.miss { background: #fff7ed; box-shadow: 0 0 0 4px #fb923c, 0 24px 50px -24px #000000aa; animation: pz-shake 0.35s; }
-  .pz-next { background: #ffffff12; border: 1px solid #ffffff1f; color: #e9ddff; }
-  .pz-label { font: 700 11px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-violet); }
-  .pz-next .pz-label { color: #b9a3df; }
+  .pz-next { background: #ffffff12; border: 1px solid #ffffff1f; color: #f7dfc6; }
+  .pz-label { font: 700 11px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-violet-text); }
+  .pz-next .pz-label { color: #d0a687; }
   .pz-name { font: 800 clamp(48px, 8vw, 74px)/1.05 var(--font-sans); letter-spacing: -0.05em; }
   .pz-next-name { font: 800 32px/1.2 var(--font-sans); letter-spacing: -0.04em; color: #fff; }
   .pz-diagram { width: 100%; max-width: 190px; margin-top: 4px; }
@@ -348,44 +348,44 @@ const progressions = [
   .pz-badge[hidden] { display: none; }
   .pz-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 16px; }
   .pz-strip[hidden] { display: none; }
-  .pz-strip span { min-width: 44px; padding: 5px 11px; text-align: center; font: 700 13.5px var(--font-mono); color: #d6c7f2; background: #ffffff12; border: 1px solid #ffffff1c; border-radius: 10px; transition: transform 0.2s, background-color 0.2s, color 0.2s; }
-  .pz-strip span.on { color: #1a0533; background: #fbbf24; border-color: #fbbf24; transform: translateY(-3px) scale(1.08); box-shadow: 0 10px 20px -10px #f59e0b; }
+  .pz-strip span { min-width: 44px; padding: 5px 11px; text-align: center; font: 700 13.5px var(--font-mono); color: #e7c9b3; background: #ffffff12; border: 1px solid #ffffff1c; border-radius: 10px; transition: transform 0.2s, background-color 0.2s, color 0.2s; }
+  .pz-strip span.on { color: #250b00; background: #ecd09c; border-color: #ecd09c; transform: translateY(-3px) scale(1.08); box-shadow: 0 10px 20px -10px #dfbd85; }
   .pz-strip span.done { opacity: 0.55; }
   .pz-extra { position: relative; text-align: center; }
   .pz-beats { display: flex; justify-content: center; gap: 9px; margin: 0 0 14px; min-height: 18px; }
   .pz-beats i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #ffffff55; transition: transform 0.1s, background-color 0.1s, box-shadow 0.1s; }
-  .pz-beats i.now { background: #f59e0b; border-color: #f59e0b; transform: scale(1.4); box-shadow: 0 0 16px #f59e0bcc; }
+  .pz-beats i.now { background: #dfbd85; border-color: #dfbd85; transform: scale(1.4); box-shadow: 0 0 16px #dfbd85cc; }
   .pz-beats i.first.now { background: #fff; border-color: #fff; box-shadow: 0 0 18px #fff; }
   .pz-bpm { display: flex; align-items: center; justify-content: center; gap: 18px; }
   .pz-bpm b { display: block; font: 800 44px/1 var(--font-sans); letter-spacing: -0.04em; color: #fff; font-variant-numeric: tabular-nums; }
-  .pz-bpm span { font: 700 11px var(--font-mono); letter-spacing: 0.22em; color: #c4b0e0; }
+  .pz-bpm span { font: 700 11px var(--font-mono); letter-spacing: 0.22em; color: #d5b39a; }
   .pz-slots { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
-  .pz-swap-icon { font-size: 20px; color: #a78bd0; }
-  .pz-slot { display: inline-flex; align-items: center; gap: 10px; min-width: 110px; padding: 8px 16px; font: inherit; color: #e9ddff; background: #ffffff12; border: 2px solid #ffffff22; border-radius: 16px; cursor: pointer; transition: transform 0.2s, border-color 0.2s, background-color 0.2s; }
-  .pz-slot span { font: 700 11px var(--font-mono); letter-spacing: 0.14em; color: #a78bd0; }
+  .pz-swap-icon { font-size: 20px; color: #c08f6a; }
+  .pz-slot { display: inline-flex; align-items: center; gap: 10px; min-width: 110px; padding: 8px 16px; font: inherit; color: #f7dfc6; background: #ffffff12; border: 2px solid #ffffff22; border-radius: 16px; cursor: pointer; transition: transform 0.2s, border-color 0.2s, background-color 0.2s; }
+  .pz-slot span { font: 700 11px var(--font-mono); letter-spacing: 0.14em; color: #c08f6a; }
   .pz-slot b { font: 800 22px var(--font-sans); letter-spacing: -0.03em; color: #fff; }
   .pz-slot:hover { background: #ffffff1e; }
-  .pz-slot.armed { border-color: #fbbf24; background: #fbbf2422; transform: translateY(-2px); box-shadow: 0 10px 22px -12px #f59e0b; }
+  .pz-slot.armed { border-color: #ecd09c; background: #ecd09c22; transform: translateY(-2px); box-shadow: 0 10px 22px -12px #dfbd85; }
   .pz-clockrow { display: flex; align-items: center; justify-content: center; gap: 26px; margin-bottom: 8px; }
   .pz-ring { position: relative; width: 124px; height: 124px; }
   .pz-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .pz-ring circle { fill: none; stroke-width: 7; }
   .pz-ring .bg { stroke: #ffffff1c; }
-  .pz-ring .fg { stroke: #fbbf24; stroke-linecap: round; stroke-dasharray: 276.46; stroke-dashoffset: 0; transition: stroke-dashoffset 0.12s linear, stroke 0.3s; }
+  .pz-ring .fg { stroke: #ecd09c; stroke-linecap: round; stroke-dasharray: 276.46; stroke-dashoffset: 0; transition: stroke-dashoffset 0.12s linear, stroke 0.3s; }
   .pz-ring .fg.low { stroke: #fb7185; }
   .pz-ring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
   .pz-ring b { font: 800 30px/1 var(--font-sans); letter-spacing: -0.04em; color: #fff; font-variant-numeric: tabular-nums; }
-  .pz-ring span, .pz-count span { font: 700 10.5px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: #c4b0e0; }
+  .pz-ring span, .pz-count span { font: 700 10.5px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: #d5b39a; }
   .pz-count b { display: block; font: 800 62px/1 var(--font-sans); letter-spacing: -0.05em; color: #fff; font-variant-numeric: tabular-nums; }
-  .pz-count b.bump { animation: pz-pop 0.35s ease-out; color: #fde68a; }
-  .pz-auto { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: #c4b0e0; }
+  .pz-count b.bump { animation: pz-pop 0.35s ease-out; color: #fbeed2; }
+  .pz-auto { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: #d5b39a; }
   .pz-tapper { width: 100%; max-width: 340px; min-height: 52px; border-radius: 16px; }
-  .pz-heard { margin-top: 14px; font-size: 14px; color: #d6c7f2; }
+  .pz-heard { margin-top: 14px; font-size: 14px; color: #e7c9b3; }
   .pz-heard b { margin-left: 6px; font: 800 22px var(--font-sans); color: #fff; }
   .pz-meter, .pz-timer { height: 6px; max-width: 260px; margin: 10px auto 0; overflow: hidden; border-radius: 6px; background: #ffffff1c; }
-  .pz-meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #34d399, #fbbf24); transition: width 0.1s linear; }
+  .pz-meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #34d399, #ecd09c); transition: width 0.1s linear; }
   .pz-meter i:not(.open) { opacity: 0.45; }
-  .pz-timer i { display: block; height: 100%; width: 100%; background: #f59e0b; }
+  .pz-timer i { display: block; height: 100%; width: 100%; background: #dfbd85; }
   .pz-timer[hidden] { display: none; }
 
   /* the quiz */
@@ -402,7 +402,7 @@ const progressions = [
   .pz-option[disabled] { cursor: default; }
 
   .pz-foot { position: relative; text-align: center; }
-  .pz-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; min-height: 24px; margin: 16px 0 4px; font-size: 13px; color: #b9a3df; }
+  .pz-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; min-height: 24px; margin: 16px 0 4px; font-size: 13px; color: #d0a687; }
   .pz-stats b { margin-left: 4px; font: 700 14px var(--font-mono); color: #fff; }
   .pz-actions { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
   .pz-go { min-width: 170px; min-height: 54px; font-size: 17px; border-radius: 18px; }
@@ -413,7 +413,7 @@ const progressions = [
   .pz-seg button { flex: 1; min-height: 44px; padding: 0; font: 700 16px var(--font-sans); color: var(--color-body); background: transparent; border: 0; border-radius: 12px; cursor: pointer; transition: background-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s; }
   .pz-seg button:hover { color: var(--color-ink); background: #ffffff88; }
   .pz-seg button:active { transform: scale(0.94); }
-  .pz-seg button[aria-pressed="true"] { color: #fff; background: var(--color-violet); box-shadow: 0 8px 16px -8px #7c3aed; }
+  .pz-seg button[aria-pressed="true"] { color: var(--color-on-violet); background: var(--color-violet); box-shadow: 0 8px 16px -8px #f28c28; }
   .pz-acc { margin-top: 8px; }
   .pz-seg button[hidden] { display: none; }
   .pz-keynote { margin: 8px 2px 0; }
@@ -422,7 +422,7 @@ const progressions = [
   .pz-quals button { min-height: 36px; padding: 0 13px; font: 700 13.5px var(--font-sans); color: var(--color-body); background: #fff; border: 1px solid var(--color-hairline); border-radius: 11px; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
   .pz-quals button:hover { border-color: var(--color-hairline-strong); color: var(--color-ink); }
   .pz-quals button:active { transform: scale(0.95); }
-  .pz-quals button[aria-pressed="true"] { color: #fff; background: var(--color-violet); border-color: var(--color-violet); }
+  .pz-quals button[aria-pressed="true"] { color: var(--color-on-violet); background: var(--color-violet); border-color: var(--color-violet); }
   .pz-preview { display: flex; align-items: center; gap: 16px; padding: 14px; background: var(--color-canvas-soft); border: 1px solid var(--color-hairline); border-radius: 20px; }
   .pz-prev-diagram { flex: none; width: 110px; cursor: pointer; }
   .pz-prev-diagram svg { display: block; width: 100%; height: auto; }
@@ -437,7 +437,7 @@ const progressions = [
   .pz-pick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .pz-pick-actions .tk-btn { min-height: 42px; padding: 0 14px; font-size: 14px; }
   .pz-pick-actions .tk-btn[hidden] { display: none; }
-  .pz-pick-actions .tk-btn.on { color: #fff; background: var(--color-violet); }
+  .pz-pick-actions .tk-btn.on { color: var(--color-on-violet); background: var(--color-violet); }
   .pz-chips { display: flex; flex-wrap: wrap; gap: 7px; min-height: 40px; }
   .pz-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 8px 0 14px; font: 800 15px var(--font-sans); color: var(--color-ink); background: #fff; border: 1px solid var(--color-hairline-strong); border-radius: 12px; cursor: pointer; animation: pz-in 0.3s cubic-bezier(.2,.8,.2,1) both; transition: background-color 0.2s, border-color 0.2s, transform 0.15s; }
   .pz-chip:hover { background: var(--color-canvas-soft); transform: translateY(-1px); }
@@ -1293,9 +1293,9 @@ const progressions = [
   /* dark theme: the white cards behind the chord diagrams become dark ones (the diagrams' colours follow the theme) */
   html[data-theme="dark"] .pz-modes, html[data-theme="dark"] .pz-quals button:not([aria-pressed="true"]), html[data-theme="dark"] .pz-shapes button, html[data-theme="dark"] .pz-chip { background: #131116; }
   html[data-theme="dark"] .pz-modes { box-shadow: 0 1px 2px #0006, 0 14px 30px -20px #000; }
-  html[data-theme="dark"] .pz-shape, html[data-theme="dark"] .pz-now, html[data-theme="dark"] .pz-quiz-card { background: #18161c; }
+  html[data-theme="dark"] .pz-shape, html[data-theme="dark"] .pz-now, html[data-theme="dark"] .pz-quiz-card { background: #1b1613; }
   html[data-theme="dark"] .pz-now.good, html[data-theme="dark"] .pz-quiz-card.good { background: #0d3b2c; }
   html[data-theme="dark"] .pz-now.miss, html[data-theme="dark"] .pz-quiz-card.miss { background: #3a1f10; }
   html[data-theme="dark"] .pz-modes button:hover { color: #fff; }
-  html[data-theme="dark"] .pz-now .pz-label, html[data-theme="dark"] .pz-quiz-card .pz-label { color: #a78bfa; }
+  html[data-theme="dark"] .pz-now .pz-label, html[data-theme="dark"] .pz-quiz-card .pz-label { color: #ffa54d; }
 </style>

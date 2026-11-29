@@ -35,28 +35,28 @@ import Footer from "../components/Footer.astro";
 <!-- global because the result rows are built by the script, which scoped styles cannot reach; this page's CSS only -->
 <style is:global>
   .sp { position: relative; overflow: hidden; isolation: isolate; min-height: calc(100vh - 64px); padding: 56px 20px 80px;
-    background: radial-gradient(ellipse 80% 40% at 50% -6%, #7c3aed22, transparent 70%), linear-gradient(180deg, #fbf7ff, #fff 70%); }
+    background: radial-gradient(ellipse 80% 40% at 50% -6%, #f28c2822, transparent 70%), linear-gradient(180deg, #fef8f2, #fff 70%); }
   .aurora { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
   .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; }
-  .o1 { width: 420px; height: 420px; left: -120px; top: -100px; background: #a78bfa; }
-  .o2 { width: 360px; height: 360px; right: -100px; top: 140px; background: #fbbf24; opacity: 0.25; }
+  .o1 { width: 420px; height: 420px; left: -120px; top: -100px; background: #ffa54d; }
+  .o2 { width: 360px; height: 360px; right: -100px; top: 140px; background: #ecd09c; opacity: 0.25; }
   .wrap { max-width: 760px; margin: 0 auto; }
   .title { margin: 0 0 8px; font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -0.04em; color: var(--color-ink); text-align: center; }
   .sub { margin: 0 auto 28px; max-width: 520px; text-align: center; color: var(--color-body); font-size: 16px; line-height: 1.6; }
 
   .bar { position: relative; display: flex; gap: 8px; padding: 8px; border-radius: 20px; background: rgba(255, 255, 255, 0.9);
-    border: 1.5px solid var(--color-hairline); box-shadow: 0 18px 40px -22px #5b21b680, 0 2px 6px #1a053310;
+    border: 1.5px solid var(--color-hairline); box-shadow: 0 18px 40px -22px #d9700f80, 0 2px 6px #250b0010;
     transition: border-color 0.18s, box-shadow 0.18s; }
-  .bar:focus-within { border-color: var(--color-violet); box-shadow: 0 18px 40px -20px #5b21b6aa, 0 0 0 4px #7c3aed1f; }
+  .bar:focus-within { border-color: var(--color-violet); box-shadow: 0 18px 40px -20px #d9700faa, 0 0 0 4px #f28c281f; }
   .bar-icon { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); color: var(--color-mute); pointer-events: none; }
   .bar input { flex: 1; min-width: 0; height: 50px; padding: 0 12px 0 40px; border: 0; outline: none; background: transparent;
     font: 500 17px/1 var(--font-sans); color: var(--color-ink); }
-  .bar input::placeholder { color: #9a8fb5; }
+  .bar input::placeholder { color: #ab907d; }
   .bar input::-webkit-search-cancel-button { cursor: pointer; }
   .go { flex: none; height: 50px; padding: 0 24px; border: 0; border-radius: 14px; cursor: pointer; color: #fff; font: 700 15px/1 var(--font-sans);
-    background: linear-gradient(135deg, #7c3aed, #5b21b6 60%, #1a0533 140%); box-shadow: 0 8px 18px -8px #5b21b6cc;
+    background: linear-gradient(135deg, #f28c28, #92400e 60%, #250b00 140%); box-shadow: 0 8px 18px -8px #d9700fcc;
     transition: transform 0.15s, box-shadow 0.15s; }
-  .go:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -8px #5b21b6e6; }
+  .go:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -8px #d9700fe6; }
 
   #panel { margin-top: 28px; }
   .note { margin: 0 0 14px; font-size: 14px; color: var(--color-mute); }
@@ -65,13 +65,13 @@ import Footer from "../components/Footer.astro";
   .list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .list + div { margin-top: 26px; }  /* the example searches under the popular list */
   .song { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 14px; padding: 10px 12px 10px 10px;
-    border-radius: 16px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #1a05330a;
+    border-radius: 16px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #250b000a;
     transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
-  .song:hover { border-color: #cdbbee; box-shadow: 0 14px 28px -18px #5b21b690; transform: translateY(-1px); }
-  .thumb { width: 60px; height: 60px; border-radius: 12px; object-fit: cover; background: linear-gradient(135deg, #ede9fe, #fde68a); }
+  .song:hover { border-color: #e1bda3; box-shadow: 0 14px 28px -18px #d9700f90; transform: translateY(-1px); }
+  .thumb { width: 60px; height: 60px; border-radius: 12px; object-fit: cover; background: linear-gradient(135deg, #f8eadb, #fbeed2); }
   .thumb.wide { width: 98px; height: 55px; border-radius: 10px; }  /* video thumbnails are 16:9 */
   .kind { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 6px; font: 700 10.5px/1.5 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 1px; }
-  .kind.song { background: #ede9fe; color: var(--color-violet-deep); }
+  .kind.song { background: #f8eadb; color: var(--color-violet-deep); }
   .kind.video { background: #f1f5f9; color: #475569; }
   .meta { min-width: 0; }
   .name { margin: 0; font-size: 16px; font-weight: 700; color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -80,19 +80,19 @@ import Footer from "../components/Footer.astro";
   .stat { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 0; font-size: 12.5px; }
   .jams { color: var(--color-violet-deep); font-weight: 700; }
   .mini { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-  .mini span { padding: 2px 7px; border-radius: 6px; background: #f3eeff; color: var(--color-ink); font: 700 11.5px/1.4 var(--font-mono); }
+  .mini span { padding: 2px 7px; border-radius: 6px; background: #fbefe3; color: var(--color-ink); font: 700 11.5px/1.4 var(--font-mono); }
   .pick { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; cursor: pointer;
     font: 700 14px/1 var(--font-sans); color: var(--color-violet-deep); background: var(--color-violet-soft); transition: background-color 0.15s, color 0.15s; }
-  .song:hover .pick, .pick:focus-visible { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; }
+  .song:hover .pick, .pick:focus-visible { background: linear-gradient(135deg, #f9992e, #ee7f1b); color: var(--color-on-violet); }
   .pick:disabled { cursor: progress; opacity: 0.7; }
   .spin { animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .ghost { height: 80px; border-radius: 16px; background: linear-gradient(100deg, #f3eeff 30%, #fbf9ff 50%, #f3eeff 70%); background-size: 200% 100%;
+  .ghost { height: 80px; border-radius: 16px; background: linear-gradient(100deg, #fbefe3 30%, #fef9f5 50%, #fbefe3 70%); background-size: 200% 100%;
     animation: shimmer 1.4s linear infinite; }
   @keyframes shimmer { to { background-position: -200% 0; } }
 
-  .empty { padding: 44px 20px; text-align: center; border-radius: 20px; background: #fff; border: 1px dashed #d9cdf0; }
+  .empty { padding: 44px 20px; text-align: center; border-radius: 20px; background: #fff; border: 1px dashed #e7cfbd; }
   .empty h2 { margin: 0 0 6px; font-size: 20px; font-weight: 700; color: var(--color-ink); }
   .empty p { margin: 0 auto 18px; max-width: 420px; font-size: 14.5px; line-height: 1.6; color: var(--color-body); }
   .errorbox h2 { color: var(--color-error); }
@@ -103,24 +103,24 @@ import Footer from "../components/Footer.astro";
   .hint { margin: 0 0 12px; font: 600 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mute); text-align: center; }
 
   /* dark theme */
-  html[data-theme="dark"] .sp { background: radial-gradient(ellipse 80% 40% at 50% -6%, #7c3aed33, transparent 70%), linear-gradient(180deg, #0f0d12, #0d0c10 70%); }
+  html[data-theme="dark"] .sp { background: radial-gradient(ellipse 80% 40% at 50% -6%, #f28c2833, transparent 70%), linear-gradient(180deg, #0f0d12, #0d0c10 70%); }
   html[data-theme="dark"] .orb { opacity: 0.22; }
   html[data-theme="dark"] .o2 { opacity: 0.12; }
   html[data-theme="dark"] .bar { background: rgba(19, 17, 22, 0.9); box-shadow: 0 18px 40px -22px #000, 0 2px 6px #0006; }
-  html[data-theme="dark"] .bar:focus-within { box-shadow: 0 18px 40px -20px #000, 0 0 0 4px #7c3aed44; }
+  html[data-theme="dark"] .bar:focus-within { box-shadow: 0 18px 40px -20px #000, 0 0 0 4px #f28c2844; }
   html[data-theme="dark"] .bar input::placeholder { color: var(--color-mute); }
   html[data-theme="dark"] .song, html[data-theme="dark"] .empty, html[data-theme="dark"] .chip { background: #131116; }
   html[data-theme="dark"] .song { box-shadow: 0 1px 2px #0006; }
-  html[data-theme="dark"] .song:hover { border-color: #6d4fb5; box-shadow: 0 14px 28px -18px #000; }
+  html[data-theme="dark"] .song:hover { border-color: #96520e; box-shadow: 0 14px 28px -18px #000; }
   html[data-theme="dark"] .thumb { background: linear-gradient(135deg, #28252e, #4a3510); }
-  html[data-theme="dark"] .kind.song { background: #1e1b23; color: #c4b5fd; }
+  html[data-theme="dark"] .kind.song { background: #211b18; color: #ffc588; }
   html[data-theme="dark"] .kind.video { background: #1d1c20; color: #cbd5e1; }
-  html[data-theme="dark"] .mini span { background: #1d1a22; }
+  html[data-theme="dark"] .mini span { background: #201a17; }
   html[data-theme="dark"] .empty { border-color: #322f38; }
   html[data-theme="dark"] .errorbox h2 { color: #fca5a5; }
-  html[data-theme="dark"] .chip:hover { background: #1d1a22; border-color: #322f38; }
-  html[data-theme="dark"] .ghost { background: linear-gradient(100deg, #18161d 30%, #201d25 50%, #18161d 70%); background-size: 200% 100%; }
-  html[data-theme="dark"] .song:hover .pick, html[data-theme="dark"] .pick:focus-visible { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; }
+  html[data-theme="dark"] .chip:hover { background: #201a17; border-color: #322f38; }
+  html[data-theme="dark"] .ghost { background: linear-gradient(100deg, #1b1613 30%, #231d1a 50%, #1b1613 70%); background-size: 200% 100%; }
+  html[data-theme="dark"] .song:hover .pick, html[data-theme="dark"] .pick:focus-visible { background: linear-gradient(135deg, #f9992e, #ee7f1b); color: var(--color-on-violet); }
 
   @media (max-width: 560px) {
     .sp { padding: 36px 14px 64px; }

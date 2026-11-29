@@ -41,7 +41,7 @@ export function levelRing(user: RingUser, size: number, options: { chip?: boolea
   svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
   svg.setAttribute("class", "lr-svg");
   svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="0.55" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>`;
+  svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa54d"/><stop offset="0.55" stop-color="#ec4899"/><stop offset="1" stop-color="#dfbd85"/></linearGradient></defs>`;
   const track = document.createElementNS(SVG, "circle");
   const arc = document.createElementNS(SVG, "circle");
   for (const circle of [track, arc]) {

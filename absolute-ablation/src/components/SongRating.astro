@@ -28,11 +28,11 @@
 </section>
 
 <style is:global>
-  .rt { margin-top: 16px; padding: 14px 16px 12px; border-radius: 12px; background: #f1eff5; color: var(--color-ink); }
+  .rt { margin-top: 16px; padding: 14px 16px 12px; border-radius: 12px; background: #f4efeb; color: var(--color-ink); }
   .rt[hidden] { display: none; }
   .rt-q { margin: 0 0 10px; font-size: 14px; font-weight: 500; line-height: 1.45; }
   .rt-stars { display: flex; gap: 6px; }
-  .rt-star { display: grid; place-items: center; flex: 1 1 0; max-width: 44px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 7px; background: #dddae3; cursor: pointer;
+  .rt-star { display: grid; place-items: center; flex: 1 1 0; max-width: 44px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 7px; background: #e1dad6; cursor: pointer;
     transition: background-color 0.12s, transform 0.12s; }
   .rt-star svg { width: 62%; height: 62%; fill: #fff; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
   .rt-star:hover { transform: translateY(-1px); }
@@ -44,16 +44,16 @@
   .rt-star[data-on="5"] { background: #22c55e; }
   .rt-stars.is-busy { opacity: 0.6; pointer-events: none; }
   .rt-label { margin: 9px 0 0; font-size: 13.5px; font-weight: 650; color: var(--color-body); }
-  .rt-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dddae3; }
+  .rt-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e1dad6; }
   .rt-more[hidden] { display: none; }
   .rt-ask { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
   .rt-ask span { font-weight: 500; color: var(--color-mute); }
-  .rt-more textarea { box-sizing: border-box; width: 100%; padding: 9px 11px; border: 1px solid #cfcad9; border-radius: 8px; background: #fff; font: 400 13.5px/1.45 var(--font-sans); color: var(--color-ink); resize: vertical; }
+  .rt-more textarea { box-sizing: border-box; width: 100%; padding: 9px 11px; border: 1px solid #d5cbc3; border-radius: 8px; background: #fff; font: 400 13.5px/1.45 var(--font-sans); color: var(--color-ink); resize: vertical; }
   .rt-more textarea:focus { outline: 2px solid var(--color-violet); outline-offset: 1px; border-color: transparent; }
   .rt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
   .rt-count { font: 500 11.5px var(--font-mono); color: var(--color-mute); }
-  .rt-send { height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--color-violet); color: #fff; font: 650 13px var(--font-sans); cursor: pointer; }
-  .rt-send:hover { background: var(--color-violet-deep); }
+  .rt-send { height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--color-violet); color: var(--color-on-violet); font: 650 13px var(--font-sans); cursor: pointer; }
+  .rt-send:hover { background: var(--color-violet); }
   .rt-send:disabled { opacity: 0.6; cursor: default; }
   .rt-error { margin: 8px 0 0; font-size: 13px; color: var(--color-error); }
   .rt-error[hidden] { display: none; }
@@ -62,7 +62,7 @@
   .sd-rate i { font-style: normal; color: #f59e0b; }
   .sd-rate span { font-weight: 500; font-size: 13px; color: var(--color-mute); }
   .sd-rate.is-none { font-weight: 500; color: var(--color-mute); }
-  html[data-theme="dark"] .rt { background: #18161d; }
+  html[data-theme="dark"] .rt { background: #1b1613; }
   html[data-theme="dark"] .rt-star { background: #29262f; }
   html[data-theme="dark"] .rt-more { border-top-color: #29262f; }
   html[data-theme="dark"] .rt-more textarea { background: #131116; border-color: #322f38; }

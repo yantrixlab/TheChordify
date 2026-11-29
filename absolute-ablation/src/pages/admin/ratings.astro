@@ -53,14 +53,14 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
 
 <style is:global>
   .ov-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .ov-tile { padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #1a05330a; }
+  .ov-tile { padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--color-hairline); box-shadow: 0 1px 2px #250b000a; }
   .ov-tile small { display: block; font: 700 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-mute); }
   .ov-tile strong { display: block; margin: 8px 0 4px; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--color-ink); }
   .ov-tile span { font-size: 13px; color: var(--color-body); }
   .rt-h { margin: 30px 0 12px; font-size: 17px; font-weight: 750; letter-spacing: -0.02em; color: var(--color-ink); }
   .rt-bars { display: grid; gap: 5px; margin-top: 10px; }
   .rt-bars div { display: grid; grid-template-columns: 14px 1fr 28px; align-items: center; gap: 8px; font: 600 11.5px var(--font-mono); color: var(--color-body); }
-  .rt-bars i { display: block; height: 7px; border-radius: 99px; background: #7c3aed; }
+  .rt-bars i { display: block; height: 7px; border-radius: 99px; background: #f9992e; }
   .rt-stars-txt { color: #f59e0b; letter-spacing: 1px; white-space: nowrap; }
   .rt-quote { max-width: 420px; white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
@@ -90,7 +90,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
         const bar = el("i");
         bar.style.width = `${(100 * o.byStars[n - 1]) / best}%`;
         const track = el("span");
-        track.style.cssText = "display:block;height:7px;border-radius:99px;background:#f1eff5";
+        track.style.cssText = "display:block;height:7px;border-radius:99px;background:#f4efeb";
         track.append(bar);
         row.append(el("span", "", String(n)), track, el("span", "", String(o.byStars[n - 1])));
         bars.append(row);

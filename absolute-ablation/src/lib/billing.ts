@@ -55,7 +55,7 @@ export async function startCheckout(priceId: string, planName: string): Promise<
         name: order.name,
         description: order.description,
         prefill: order.prefill,
-        theme: { color: "#7c3aed" },
+        theme: { color: "#f28c28" },
         modal: { ondismiss: () => resolve() },
         handler: async (response: { razorpay_payment_id: string; razorpay_subscription_id: string; razorpay_signature: string }) => {
           try {

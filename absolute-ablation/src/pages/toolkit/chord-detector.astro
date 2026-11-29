@@ -99,23 +99,23 @@ import ToolShell from "../../components/ToolShell.astro";
 <style is:global>
   .cd { padding: 22px; }
   .cd-top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .cd-status { padding: 5px 12px; font: 600 12.5px var(--font-sans); color: #e9ddff; background: #ffffff14; border: 1px solid #ffffff22; border-radius: 99px; }
+  .cd-status { padding: 5px 12px; font: 600 12.5px var(--font-sans); color: #f7dfc6; background: #ffffff14; border: 1px solid #ffffff22; border-radius: 99px; }
   .cd.live .cd-status { color: #6ee7b7; border-color: #34d39966; }
-  .cd-hold { display: inline-flex; align-items: center; gap: 7px; font: 600 13px var(--font-sans); color: #d6c7f2; cursor: pointer; }
-  .cd-hold input { accent-color: #f59e0b; width: 16px; height: 16px; }
+  .cd-hold { display: inline-flex; align-items: center; gap: 7px; font: 600 13px var(--font-sans); color: #e7c9b3; cursor: pointer; }
+  .cd-hold input { accent-color: #dfbd85; width: 16px; height: 16px; }
   .cd-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: 22px 0 6px; }
   .cd-main:has(#shape-card[hidden]) { grid-template-columns: minmax(0, 1fr); text-align: center; }
-  .cd-name { font: 800 clamp(64px, 11vw, 112px)/1 var(--font-sans); letter-spacing: -0.05em; color: #fff; text-shadow: 0 8px 40px #7c3aedaa; min-height: 1em; transition: color 0.2s, transform 0.15s; }
-  .cd-name.pop { transform: scale(1.04); color: #fde68a; }
-  .cd-kind { margin-top: 6px; font: 600 16px var(--font-sans); color: #d6c7f2; min-height: 24px; }
+  .cd-name { font: 800 clamp(64px, 11vw, 112px)/1 var(--font-sans); letter-spacing: -0.05em; color: #fff; text-shadow: 0 8px 40px #f28c28aa; min-height: 1em; transition: color 0.2s, transform 0.15s; }
+  .cd-name.pop { transform: scale(1.04); color: #fbeed2; }
+  .cd-kind { margin-top: 6px; font: 600 16px var(--font-sans); color: #e7c9b3; min-height: 24px; }
   .cd-notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 34px; }
   .cd-main:has(#shape-card[hidden]) .cd-notes { justify-content: center; }
-  .cd-notes span { padding: 4px 12px; font: 700 14px var(--font-mono); color: #1a0533; background: #fbbf24; border-radius: 99px; }
+  .cd-notes span { padding: 4px 12px; font: 700 14px var(--font-mono); color: #250b00; background: #ecd09c; border-radius: 99px; }
   .cd-notes span:first-child { background: #fff; }
   .cd-conf { height: 6px; max-width: 260px; margin-top: 16px; overflow: hidden; border-radius: 6px; background: #ffffff1c; }
   .cd-main:has(#shape-card[hidden]) .cd-conf { margin-inline: auto; }
-  .cd-conf i { display: block; width: 0; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #fbbf24, #34d399); transition: width 0.2s; }
-  .cd-conf-label { margin-top: 6px; font: 600 12px var(--font-mono); color: #a78bd0; min-height: 18px; }
+  .cd-conf i { display: block; width: 0; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #ecd09c, #34d399); transition: width 0.2s; }
+  .cd-conf-label { margin-top: 6px; font: 600 12px var(--font-mono); color: #c08f6a; min-height: 18px; }
   .cd-shape { padding: 12px 14px 10px; background: #fff; border-radius: 22px; box-shadow: 0 20px 40px -20px #00000088; }
   .cd-shape[hidden] { display: none; }
   .cd-diagram { width: 150px; }
@@ -125,18 +125,18 @@ import ToolShell from "../../components/ToolShell.astro";
   .cd-pick button:disabled { opacity: 0.35; cursor: default; }
   .cd-bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 110px; margin: 18px 0 14px; padding: 12px 12px 8px; background: #ffffff0d; border: 1px solid #ffffff14; border-radius: 18px; }
   .cd-bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
-  .cd-bar i { display: block; width: 100%; max-width: 22px; height: 3px; border-radius: 5px; background: #8b6fd0; transition: height 0.12s ease-out, background-color 0.15s; }
-  .cd-bar.in i { background: #fbbf24; box-shadow: 0 0 14px #f59e0b88; }
-  .cd-bar b { font: 600 10.5px var(--font-mono); color: #a78bd0; }
-  .cd-bar.in b { color: #fde68a; }
+  .cd-bar i { display: block; width: 100%; max-width: 22px; height: 3px; border-radius: 5px; background: #b4723c; transition: height 0.12s ease-out, background-color 0.15s; }
+  .cd-bar.in i { background: #ecd09c; box-shadow: 0 0 14px #dfbd8588; }
+  .cd-bar b { font: 600 10.5px var(--font-mono); color: #c08f6a; }
+  .cd-bar.in b { color: #fbeed2; }
   .cd-meter { height: 6px; max-width: 280px; margin: 0 auto 16px; overflow: hidden; border-radius: 6px; background: #ffffff1c; }
-  .cd-meter i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, #34d399, #fbbf24); transition: width 0.1s linear; }
+  .cd-meter i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, #34d399, #ecd09c); transition: width 0.1s linear; }
   .cd-actions { text-align: center; }
   .cd-listen { min-width: 170px; min-height: 54px; font-size: 17px; border-radius: 18px; }
   .cd .tk-error { text-align: left; }
   .cd-history { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; align-content: flex-start; }
   .cd-history span { padding: 5px 12px; font: 700 14px var(--font-mono); color: var(--color-violet-deep); background: var(--color-canvas-soft-2); border-radius: 10px; }
-  .cd-history span:last-child { color: #fff; background: var(--color-violet); }
+  .cd-history span:last-child { color: var(--color-on-violet); background: var(--color-violet); }
   .cd-history em { font: 400 13px var(--font-sans); font-style: normal; color: var(--color-mute); }
   .cd-tips { margin: 0; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.7; color: var(--color-body); }
   @media (max-width: 560px) {
@@ -323,5 +323,5 @@ import ToolShell from "../../components/ToolShell.astro";
 
 <style is:global>
   /* dark theme: the white card behind the chord diagram becomes a dark one (the diagram's colours follow the theme) */
-  html[data-theme="dark"] .cd-shape { background: #18161c; box-shadow: 0 20px 40px -20px #000; }
+  html[data-theme="dark"] .cd-shape { background: #1b1613; box-shadow: 0 20px 40px -20px #000; }
 </style>

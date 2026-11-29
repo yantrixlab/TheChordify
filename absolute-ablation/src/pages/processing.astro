@@ -37,7 +37,7 @@ import Nav from "../components/Nav.astro";
 
       <div id="error-box" class="hidden mt-6">
         <p style="color:var(--color-error);font-size:15px;margin-bottom:12px;" id="error-text"></p>
-        <a href="/" style="color:var(--color-violet);text-decoration:underline;font-size:14px;">Back to home</a>
+        <a href="/" style="color:var(--color-violet-text);text-decoration:underline;font-size:14px;">Back to home</a>
       </div>
     </div>
   </main>
@@ -127,5 +127,5 @@ import Nav from "../components/Nav.astro";
 <style is:global>
   /* the error text and link have inline light-theme colours */
   html[data-theme="dark"] #error-text { color: #fca5a5 !important; }
-  html[data-theme="dark"] #error-box a { color: #c4b5fd !important; }
+  html[data-theme="dark"] #error-box a { color: #ffc588 !important; }
 </style>
