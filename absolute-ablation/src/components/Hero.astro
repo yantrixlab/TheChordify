@@ -59,8 +59,9 @@ const features = [
       </h1>
 
       <p class="lede rise" style="--i:2">
-        Search for any song, or upload your own. Chord Suno listens and writes out every chord, synced to the beat, with
-        guitar chord diagrams and the key and tempo of the song.
+        Search for any song, or upload your own.
+        <span class="lede-more">Chord Suno listens and writes out every chord, synced to the beat, with guitar chord diagrams
+          and the key and tempo of the song.</span>
       </p>
 
       <!-- Input card -->
@@ -104,6 +105,14 @@ const features = [
               </button>
             </form>
             <p id="search-status" class="status hidden" role="status" aria-live="polite"></p>
+
+            <!-- Songs already chordified: one tap and the player opens, with nothing to type and nothing to wait for -->
+            <div id="try" class="try">
+              <p class="try-label"><strong>Or try one now</strong> opens straight away</p>
+              <ul id="try-list" class="try-list" role="list">
+                {[0, 1, 2, 3].map(() => <li><span class="try-ghost" /></li>)}
+              </ul>
+            </div>
           </div>
 
           <!-- Upload panel -->
@@ -339,6 +348,23 @@ const features = [
   .muted { color: var(--h-mute); }
   .status { margin: 10px 4px 0; font-size: 13.5px; }
 
+  /* ready songs under the search box (the script fills them, so their parts are global) */
+  .try { margin-top: 14px; }
+  .try-label { margin: 0 4px 8px; font-size: 12.5px; color: var(--h-mute); }
+  .try-label strong { margin-right: 6px; font-weight: 700; color: var(--h-ink); }
+  .try-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .try-list :global(li) { min-width: 0; }
+  .try-ghost, .try-list :global(.try-song) { box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 54px; border-radius: 14px; border: 1px solid var(--h-glass-line); background: var(--h-chip); }
+  .try-list :global(.try-song) { padding: 6px 8px 6px 6px; color: var(--h-ink); text-decoration: none; transition: border-color 0.18s, transform 0.18s; }
+  .try-list :global(.try-song:hover) { border-color: #f28c28; transform: translateY(-1px); }
+  .try-list :global(.try-song:focus-visible) { outline: 2px solid #f28c28; outline-offset: 2px; }
+  .try-list :global(.try-song img) { flex: none; width: 40px; height: 40px; border-radius: 9px; object-fit: cover; }
+  .try-list :global(.try-text) { display: grid; flex: 1; gap: 2px; min-width: 0; }
+  .try-list :global(.try-text strong), .try-list :global(.try-text small) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .try-list :global(.try-text strong) { font-size: 13.5px; font-weight: 650; }
+  .try-list :global(.try-text small) { font: 600 11.5px/1.3 var(--font-mono); color: var(--h-mute); }
+  .try-list :global(.try-play) { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; color: var(--color-on-violet); background: linear-gradient(135deg, #f9992e, #ee7f1b); }
+
   .chips { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 4px 2px; padding: 0; border: 0; }
   .chips legend { float: left; margin-right: 4px; padding: 0; font: 600 11px/28px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-mute); }
   .chip-btn {
@@ -433,6 +459,14 @@ const features = [
     :global(.fl-in) { animation: none; }
   }
 
+  /* a short laptop screen: closer spacing, so the ready songs are not cut off at the bottom */
+  @media (min-width: 881px) and (max-height: 860px) {
+    .hero { padding-top: 84px; }
+    .eyebrow { margin-bottom: 14px; }
+    .title { font-size: clamp(40px, 4.4vw, 60px); margin-bottom: 12px; }
+    .lede { margin-bottom: 18px; }
+  }
+
   /* ── smaller screens ── */
   @media (max-width: 1100px) {
     .features li { padding: 6px 14px; gap: 10px; }
@@ -465,11 +499,22 @@ const features = [
     .card-body { padding: 10px; }
     .f-text small { display: none; }
     .features li { gap: 10px; padding: 8px 10px; }
+    /* a phone: the search box and the ready songs are on the first screen */
+    .hero { padding-top: 20px; }
+    .eyebrow, .lede-more { display: none; }
+    .title { font-size: clamp(32px, 9.6vw, 42px); margin-bottom: 12px; }
+    .lede { margin-bottom: 18px; }
+    .try-list { grid-template-columns: minmax(0, 1fr); }
+    .try-list :global(li:nth-child(n + 4)) { display: none; }
   }
 </style>
 
 <script>
-  import { startExtractFromUpload, getApiErrorMessage } from "../lib/api";
+  import { startExtractFromUpload, getApiErrorMessage, getTrySongs } from "../lib/api";
+  import type { SongHit } from "../lib/api";
+  import { track } from "../lib/analytics";
+  import { sessionIdOfVideo } from "../lib/library";
+  import { rememberSong } from "../lib/recent";
   import { can, loadPlan, nudge } from "../lib/plan";
   import { INSTRUMENTS, instrumentFor, setInstrument } from "../lib/instrument";
   import { goToProcessing } from "../lib/backNav";
@@ -559,6 +604,45 @@ const features = [
     }
     window.location.href = `/search?q=${encodeURIComponent(query)}`;
   });
+
+  // Ready songs: plain links to the player, since their chords are saved already.
+  const tryBox = document.getElementById("try")!;
+  const tryList = document.getElementById("try-list")!;
+  function tryItem(song: SongHit): HTMLLIElement {
+    const link = document.createElement("a");
+    link.className = "try-song";
+    link.href = `/play/?session=${encodeURIComponent(sessionIdOfVideo(song.videoId))}`;
+    link.rel = "nofollow"; // the player is not indexed
+    const img = document.createElement("img");
+    img.alt = "";
+    img.width = img.height = 40;
+    img.referrerPolicy = "no-referrer";
+    img.src = song.thumbnail;
+    const text = document.createElement("span");
+    text.className = "try-text";
+    const title = document.createElement("strong");
+    title.textContent = song.title;
+    const chords = document.createElement("small");
+    chords.textContent = (song.chords ?? []).slice(0, 4).join(" · ") || song.artist;
+    text.append(title, chords);
+    const play = document.createElement("span");
+    play.className = "try-play";
+    play.innerHTML = '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+    link.append(img, text, play);
+    link.addEventListener("click", () => {
+      rememberSong(song);
+      track("try_song", { place: "home_hero" });
+    });
+    const item = document.createElement("li");
+    item.append(link);
+    return item;
+  }
+  getTrySongs()
+    .catch(() => [] as SongHit[])
+    .then((songs) => {
+      if (songs.length < 2) tryBox.classList.add("hidden"); // nothing to show is better than an empty box
+      else tryList.replaceChildren(...songs.map(tryItem));
+    });
 
   // Upload flow
   const fileInput = document.getElementById("audio-file-input") as HTMLInputElement;

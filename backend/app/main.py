@@ -2123,6 +2123,13 @@ def _with_known(songs: list[dict]) -> list[dict]:
     return [{**song, **known.get(song["videoId"], {})} for song in songs]
 
 
+@app.get("/api/home/try")
+def home_try(response: Response) -> dict:
+    """The songs under the home page's search box that open at once: the most jammed ones, which are already chordified."""
+    response.headers["Cache-Control"] = "public, max-age=300"
+    return {"songs": catalog.popular(4)}
+
+
 @app.get("/api/home/country")
 def home_country(request: Request, response: Response, country: str = "") -> dict:
     """The songs most watched today in the visitor's country, for a shelf on the home page (none when the country has no chart)."""

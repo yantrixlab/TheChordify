@@ -258,6 +258,13 @@ export async function getTrending(): Promise<TrendingShelf[]> {
   return (await res.json()).shelves ?? [];
 }
 
+/** The few ready songs under the home page's search box (empty if the server cannot say right now). */
+export async function getTrySongs(): Promise<SongHit[]> {
+  const res = await fetchApi(`${API_BASE}/api/home/try`);
+  if (!res.ok) return [];
+  return (await res.json()).songs ?? [];
+}
+
 /** Songs picked for this visitor (like the ones they played or kept, not the ones they know): empty for somebody with no history. */
 export async function getTasteShelf(seeds: string[]): Promise<{ songs: SongHit[]; basedOn: string[] }> {
   const res = await fetchApi(`${API_BASE}/api/home/taste?seeds=${encodeURIComponent(seeds.join(","))}`);
